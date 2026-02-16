@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #fff5f8;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d81b60;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .main-photo {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            border: 8px solid #fce4ec;
+            margin: 20px 0;
+            display: none; /* Hidden until button is clicked */
+        }
+        #startBtn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            transition: transform 0.2s;
+        }
+        #startBtn:hover {
+            transform: scale(1.05);
+            background-color: #d81b60;
+        }
+        .audio-player {
+            margin-top: 20px;
+            display: none; /* Hidden until button is clicked */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Anniversary!</h1>
+        <p id="message">Click the heart to start the celebration!</p>
+        
+        <button id="startBtn" onclick="startParty()">Click Here ❤️</button>
+
+        <img id="familyPhoto" src="9906.jpg" alt="Anniversary Celebration" class="main-photo">
+
+        <div id="musicControls" class="audio-player">
+            <audio id="anniversaryAudio">
+                <source src="021517796-happy-anniversary.m4a" type="audio/mp4">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function startParty() {
+            const audio = document.getElementById('anniversaryAudio');
+            const photo = document.getElementById('familyPhoto');
+            const btn = document.getElementById('startBtn');
+            const msg = document.getElementById('message');
+            const controls = document.getElementById('musicControls');
+
+            // Play the music
+            audio.play().catch(error => console.log("Audio play failed:", error));
+
+            // Show the photo and controls
+            photo.style.display = "inline-block";
+            controls.style.display = "block";
+            btn.style.display = "none";
+            msg.innerHTML = "Wishing you both a wonderful day filled with love and joy!";
+
+            // Launch Confetti!
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ffffff']
+            });
+        }
+    </script>
+
+</body>
+</html>
